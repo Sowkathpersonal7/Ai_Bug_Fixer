@@ -1,0 +1,13 @@
+# ============================================================
+# APPLICATION SETTINGS
+# ============================================================
+# Changes here require a server restart to take effect.
+#
+# Environment variable overrides:
+#   APP_HOST, APP_PORT, LOG_LEVEL, DATABASE_URL
+# ============================================================
+
+host: "0.0.0.0"
+port: 8000
+log_level: "info"
+database_url: "sqlite+aiosqlite:///./bug_fixer.db"

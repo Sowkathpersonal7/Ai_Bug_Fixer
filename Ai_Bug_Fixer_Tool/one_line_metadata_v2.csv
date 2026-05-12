@@ -1,0 +1,122 @@
+Component Name,Functionality Description,Squad,Owner,manager
+DOCSIS,Cable modem interface for internet access over cable television networks. Provides abstraction layer for DOCSIS WAN integration with RDK-B stack.,4016,apattu200,achela119
+MTA,Multimedia Terminal Adapter for voice services over cable networks. Manages telephony and voice communication functionality.,4016,apattu200,achela119
+Platform,Core platform management and system-level operations. Provides fundamental system services and hardware abstraction.,4016,apattu200,achela119
+Onboarding,Device provisioning and initial setup processes. Handles first-time device configuration and network registration.,4016,apattu200,achela119
+Boot Sequence,System initialization and startup process management. Controls device boot-up sequence and service initialization.,4016,apattu200,achela119
+Platform telemetry,Data collection and reporting from platform components. Monitors system health and performance metrics.,4016,apattu200,achela119
+SPEED TEST,Network performance measurement and bandwidth testing capabilities. Provides speed testing functionality for internet connections.,4016,apattu200,achela119
+MoCA,Multimedia over Coax Alliance networking technology. Enables networking over existing coaxial cable infrastructure.,4016,apattu200,achela119
+Open vSwitch,Software-defined networking switch for virtual network management. Provides programmable network switching capabilities.,4016,apattu200,achela119
+FSM (Flow Service Manager),Manages network flow services and traffic routing. Controls service-specific network flow policies.,4016,apattu200,achela119
+FCM (Flow Connection Manager),Manages network flow connections and session handling. Controls connection establishment and flow management.,4016,apattu200,achela119
+OM (OpenFlow Manager),OpenFlow protocol management for software-defined networking. Manages OpenFlow switch and controller communications.,4016,apattu200,achela119
+Webconfig,Web-based configuration management interface. Provides configuration services through web protocols.,4016,apattu200,achela119
+WebPA,Web Protocol Adapter providing REST interface to TR-181 objects. Enables remote device management through RESTful APIs.,4016,apattu200,achela119
+Parodus,WebPA client component for device communication. Handles WRP protocol and CCSP bus integration for remote management.,4016,apattu200,achela119
+Hotspot,WiFi hotspot functionality and access point management. Provides guest network and public WiFi access capabilities.,4017,bunnam988,achela119
+DPI (Deep Packet Inspection),Network traffic analysis and content inspection. Monitors and analyzes network traffic at packet level.,4016,apattu200,achela119
+OvsAgent,Open vSwitch agent for network management and control. Manages virtual switch operations and configurations.,4016,apattu200,achela119
+Core connectivity - IPV4/IPV6 routing,IP routing functionality for both IPv4 and IPv6 protocols. Manages network routing and packet forwarding.,1585,snayak709,sshriv323
+QoS (Quality of Service),"Traffic prioritization and bandwidth management. Controls network service quality and traffic shaping.  Handles DSCP (Differentiated Services Code Point) marking and classification, including EF (Expedited Forwarding / 0x46) and CS class markings. Responsible for ensuring traffic priority is preserved across upstream and downstream paths, and preventing DSCP mark stripping or downgrading between network layers.",1585,snayak709,sshriv323
+DHCP,Dynamic Host Configuration Protocol for IP address assignment. Manages automatic network configuration for connected devices.,1585,snayak709,sshriv323
+RDK Enhancements,General platform improvements and feature additions. Ongoing development and enhancement of RDK capabilities.,1585,snayak709,sshriv323
+Gateway Manager,Gateway device management and coordination functionality. Controls gateway operations and service orchestration.,1585,snayak709,sshriv323
+xUPnP,UPnP services for device discovery and media streaming. Enables Universal Plug and Play functionality.,3553,Johnson.Sebastiar@sky.uk,Shashank.Nanjundaswamy@sky.uk
+"Data Model (TR69, TR104)",Standard data models for device management protocols. Implements TR-069 and TR-104 parameter structures.,1585,snayak709,sshriv323
+DHCP Manager,DHCP service management and configuration control. Manages DHCP server operations and IP address pools.,1585,snayak709,sshriv323
+Telemetry,System data collection and reporting infrastructure. Gathers operational metrics and performance data.,5273,skakko494,stopiw577
+LAN Manager,LAN host information management and device tracking. Maintains host table with connected device information.,1585,snayak709,sshriv323
+OpenSync Integration with SoC,Integration of OpenSync framework with System-on-Chip. Provides SoC-specific OpenSync functionality.,3318,pkonde201,akatra200
+OpenFlow,Software-defined networking protocol implementation. Enables programmable network control and management.,3318,pkonde201,akatra200
+Mesh Backhaul Network,Wireless mesh networking backend connectivity. Manages inter-node communication in mesh networks.,3318,pkonde201,akatra200
+Wi-Fi Adaptive Features - Channel Optimization and Client Steering,Dynamic WiFi optimization and client management. Provides adaptive channel selection and device steering.,3318,pkonde201,akatra200
+OVSDB,Open vSwitch database management and configuration. Manages virtual switch database operations.,3318,pkonde201,akatra200
+Wi-Fi Mesh statistics/metrics,Performance monitoring and analytics for mesh networks. Collects and reports mesh network statistics.,3318,pkonde201,akatra200
+Hybrid Comcast Mesh( HCM),Comcast-specific mesh networking implementation. Provides hybrid mesh capabilities for Comcast devices. This also handles Mesh Wifi Optimizer[MWO] related issues.,3318,pkonde201,akatra200
+OpenSync Core Development,"Core OpenSync framework development and maintenance. Develops fundamental OpenSync platform features. Handling opensync components i.e., Band Steering Manager (BM), Diagnostics Manager (DM), Log Manager (LM), Network Manager (NM), Connection Manager(CM), Statistics Manager (SM), Queue Manager (QM).",3318,pkonde201,akatra200
+Firewall,Network security and traffic filtering capabilities. Provides packet filtering and access control.,1585,snayak709,sshriv323
+WebUI,Web-based user interface for device management. Provides browser-based device configuration and monitoring.,1585,snayak709,sshriv323
+WAN Manager,Wide area network connection management. Manages WAN interfaces and internet connectivity.,2249,augusto.mainardi@sky.uk,Shashank.Nanjundaswamy@sky.uk
+DSL Manager,Digital Subscriber Line connection management. Controls DSL modem functionality and line management.,2249,augusto.mainardi@sky.uk,Shashank.Nanjundaswamy@sky.uk
+GPON Manager,Gigabit Passive Optical Network management. Manages fiber optic network connections and services.,2249,augusto.mainardi@sky.uk,Shashank.Nanjundaswamy@sky.uk
+PPP Manager,Point-to-Point Protocol connection management. Handles PPP-based network connections.,2249,augusto.mainardi@sky.uk,Shashank.Nanjundaswamy@sky.uk
+XGSPON,10-Gigabit-capable Symmetric Passive Optical Network support. Manages high-speed fiber optic connections.,2249,augusto.mainardi@sky.uk,Shashank.Nanjundaswamy@sky.uk
+IPoE Health Check,IP over Ethernet connection health monitoring. Monitors and validates IPoE connection status.,2249,augusto.mainardi@sky.uk,Shashank.Nanjundaswamy@sky.uk
+MAP-T (WAN Side),IPv6 transition technology using address and port mapping. Enables IPv4/IPv6 translation on WAN side.,2249,augusto.mainardi@sky.uk,Shashank.Nanjundaswamy@sky.uk
+Connectivity,General network connectivity management and control. Provides overall network connection coordination.,2249,augusto.mainardi@sky.uk,Shashank.Nanjundaswamy@sky.uk
+VLAN Manager,Virtual LAN management and configuration. Controls VLAN creation and traffic segmentation.,2249,augusto.mainardi@sky.uk,Shashank.Nanjundaswamy@sky.uk
+Aker,Security and parental control system. Provides content filtering and access control features.,3831,hpatel581,sshriv323
+Harvester,Data harvesting and collection component. Gathers system and usage data for analysis.,4016,apattu200,smulla200
+MAP-T,Mapping of Address and Port with Translation for IPv6. Provides IPv4/IPv6 transition mechanism.,1585,snayak709,sshriv323
+Cellular Manager,Cellular/LTE connection management and control. Manages mobile broadband connectivity.,3831,snayak709,sshriv323
+LmLite,Lightweight LAN management for host tracking. Maintains connected device information and status.,3831,snayak709,sshriv323
+Utopia,System utilities and configuration management. Provides core system configuration services.,3831,snayak709,sshriv323
+Advanced Security,Enhanced security features and threat protection. Implements advanced security mechanisms.,4017,gdamod044,achela119
+LEVL (Level),Security level management and classification system. Manages security policies and access levels.,4017,gdamod044,achela119
+FM (Firmware Management),Firmware update and lifecycle management. Controls device firmware updates and versioning.,4017,gdamod044,achela119
+Privacy,Privacy protection features and data controls. Implements privacy safeguards and data protection.,4017,gdamod044,achela119
+xDNS (Xfinity DNS),DNS management and filtering services. Provides DNS resolution and content filtering.,4017,gdamod044,achela119
+Device Fingerprinting,Device identification and classification system. Identifies and categorizes connected devices.,4017,gdamod044,achela119
+MAC Randomization,MAC address privacy protection mechanism. Randomizes MAC addresses for privacy enhancement.,4017,gdamod044,achela119
+New DPI Features,Enhanced deep packet inspection capabilities. Advanced traffic analysis and content inspection.,4017,gdamod044,achela119
+3pe test suites,Third-party testing frameworks and validation tools. Provides automated testing capabilities.,4017,gdamod044,achela119
+Security Vulnerabilities,Security vulnerability management and patching. Handles security issue identification and remediation.,4017,gdamod044,achela119
+AppArmor Integration,Mandatory access control security framework integration. Provides application sandboxing and security.,4017,gdamod044,achela119
+CPE - Syndication,Customer Premises Equipment syndication features. Enables device sharing and federation capabilities.,2495,rsuru718,kdasar239
+"Wireless Extenders (XE2, XE1, XE1v2) and RDK Features and Integration on Extenders",WiFi range extender device support and integration. Provides mesh extension capabilities for coverage expansion.,3319,tsilve202,akatra200
+Scaling RDK Core Features to Sky RDKB Devices,Platform scalability improvements for Sky devices. Adapts RDK features for Sky broadband equipment.,2247,roopa.patil@sky.uk,Shashank.Nanjundaswamy@sky.uk
+In-life Support of Sky Italy Hub 4.2,Ongoing device support and maintenance for Sky Italy. Provides lifecycle support for deployed devices.,2247,roopa.patil@sky.uk,Shashank.Nanjundaswamy@sky.uk
+"Improve WHIX, PEM, and Other KPI on the Hub",Performance indicator improvements and optimization. Enhances key performance metrics and monitoring.,2247,roopa.patil@sky.uk,Shashank.Nanjundaswamy@sky.uk
+Improve Defect Aging,Bug tracking and resolution process improvements. Optimizes defect management workflows.,2247,roopa.patil@sky.uk,Shashank.Nanjundaswamy@sky.uk
+Reduce Total Number of Open Defects,Quality assurance and bug reduction initiatives. Systematic approach to reducing outstanding issues.,2247,roopa.patil@sky.uk,Shashank.Nanjundaswamy@sky.uk
+PODs,WiFi Pod/extender devices for mesh networking. Small form-factor devices for network extension.,3319,tsilve202,akatra200
+New Initiatives,New feature development projects and innovation. Emerging technologies and capability development.,3675,sdas699,snaray202
+XE1v2,WiFi extender device version 2. Enhanced mesh extender with improved capabilities.,3319,tsilve202,akatra200
+XE1v2-SGM,WiFi extender with specific feature variant. Specialized extender configuration.,3319,tsilve202,akatra200
+XE2 Bring Up,Development and deployment of XE2 extender device. New extender platform initialization.,3319,tsilve202,akatra200
+XB10,Advanced broadband gateway device model. Next-generation gateway with enhanced features.,3675,sdas699,snaray202
+XER10,Enterprise-grade extender device models. Business-focused WiFi extension devices.,3675,sdas699,snaray202
+Security Vulnerabilities,Security vulnerability management across devices. Comprehensive security issue tracking and resolution.,1571,vnaik200,tcolcl200  
+Security Uplift,Security enhancement initiatives and improvements. Systematic security strengthening efforts.,1571,vnaik200,tcolcl200  
+AppArmor,Mandatory access control security framework. Application confinement and security enforcement.,1571,vnaik200,tcolcl200  
+RDK Core Platform,Fundamental RDK platform components and services. Core system functionality and framework.,1482,dthiya418,stopiw577
+Log Upload,System log collection and upload functionality. Centralized logging and diagnostic data collection.,1482,dthiya418,stopiw577
+Telemetry Core,"Core telemetry data collection system. Fundamental metrics gathering and reporting. Telemetry and telemetry2.0 process specific performance stats handling and reporting.[i.e., Memory and CPU usage of telemetry2.0 process]",5273,skakko494,stopiw577
+Lifecycle management of TLS certificates,TLS certificate management and renewal. Automated certificate lifecycle handling.,1577,tcolcl200 ,pmoone200 
+New Connected Devices,Support for emerging device types and IoT. Integration of new smart home devices.,3674,rlee224,snaray202
+XLE,Specific broadband device model designation. Broadband gateway with defined specifications.,3674,rlee224,snaray202
+Ashlene,Specific RDK device model name. Broadband device with particular feature set.,3674,rlee224,snaray202
+Mesh,WiFi mesh networking functionality and management. Wireless mesh network coordination and control.,3318,pkonde201,akatra200
+OpenSync,Open source WiFi management framework. Cloud-controlled WiFi management platform.,3318,pkonde201,akatra200
+OVS (Open vSwitch),Software-defined virtual networking switch. Programmable network switching infrastructure.,4016,apattu200,achela119
+LTE,Long Term Evolution cellular connectivity support. Mobile broadband connection management.,4016,apattu200,achela119
+xFi Extender/Pod,Comcast xFi branded extender devices. Consumer WiFi extension products.,3318,pkonde201,akatra200
+Inter Device Manager (IDM),Inter-device communication management system. Coordinates communication between multiple devices.,3553,Johnson.Sebastiar@sky.uk,Shashank.Nanjundaswamy@sky.uk
+DM over Matter and mDNS,Device management over Matter protocol and multicast DNS. Modern IoT device management protocols.,3553,Johnson.Sebastiar@sky.uk,Shashank.Nanjundaswamy@sky.uk
+IDM on Video and Camera Devices,Inter-device management for video and camera equipment. Extends IDM to multimedia devices.,3553,Johnson.Sebastiar@sky.uk,Shashank.Nanjundaswamy@sky.uk
+UPnP (Universal Plug and Play),Universal Plug and Play device discovery protocol. Automatic device detection and configuration.,3553,Johnson.Sebastiar@sky.uk,Shashank.Nanjundaswamy@sky.uk
+"Telco Voice (TR-104v1, TR-104v2)",Voice services for telecom providers using TR-104 standards. Telephony service management and provisioning.,3553,Johnson.Sebastiar@sky.uk,Shashank.Nanjundaswamy@sky.uk
+"Thermals Manager (Fan, Temp Sensing)",Temperature and fan control management system. Thermal monitoring and cooling control.,3553,Johnson.Sebastiar@sky.uk,Shashank.Nanjundaswamy@sky.uk
+LED Manager,LED status indicator management and control. Visual status indication system.,3553,Johnson.Sebastiar@sky.uk,Shashank.Nanjundaswamy@sky.uk
+NFC (Near Field Communication),Near Field Communication support and services. Short-range wireless communication capability.,3553,Johnson.Sebastiar@sky.uk,Shashank.Nanjundaswamy@sky.uk
+Battery Manager,Battery monitoring and power management. Battery status tracking and power optimization.,3553,Johnson.Sebastiar@sky.uk,Shashank.Nanjundaswamy@sky.uk
+BCM (Broadcom),Broadcom chipset and hardware support. Silicon vendor-specific drivers and integration.,3677,gmarsh200,snaray202
+Intel,Intel chipset and hardware support. Intel-specific hardware abstraction and drivers.,3677,gmarsh200,snaray202
+Quantenna,Quantenna WiFi chipset support. WiFi silicon vendor integration.,3677,gmarsh200,snaray202
+Commscope,Commscope hardware platform support. Hardware vendor-specific implementations.,3677,gmarsh200,snaray202
+Technicolor,Technicolor device platform support. OEM-specific device integration.,3677,gmarsh200,snaray202
+BCM-Video,Broadcom video processing support. Video acceleration and processing capabilities.,3677,gmarsh200,snaray202
+"XB6, CBR Releases",Support for XB6 and CBR device models. Legacy device maintenance and features.,3830,ddharm120,ssachi200
+"Scale features on XB6, CBR",Feature scaling for XB6 and CBR platforms. Performance optimization for existing devices.,3830,ddharm120,ssachi200
+Drive engagement with VVDN for QTN WiFi issues,Partnership coordination for WiFi issue resolution. Vendor relationship management for technical issues.,3830,ddharm120,ssachi200
+Everything related to build tools and services,Development infrastructure and build systems. Software development and deployment tools.,NOT FOUND,pcodjo200,krajag200
+Lifecycle management of TLS certificates,TLS certificate management and automated renewal. Security certificate lifecycle automation.,1577,tcolcl200 ,pmoone200 
+WiFI Blaster,"WiFi Blaster handles client-speed measurement using an active measurement technique. Also handles apps over Wi-Fi, Porting of Wi-Fi features on different RDK-B platforms.",2897,sgnana154,smunsh106
+OneWiFi,"WiFi component manages all WiFi related functionalities, including WiFi telemetry, client connectivity, DFS operations, WiFi application features, CAC, client connections,  radio/vap related issues, Connectivity issue debugging, Wi-Fi Software Architecture, HAL functions implementations, packet transfer issues between clients and accesspoints, Issues reported during onewifi test suite executions.",2896,sgnana154,smunsh106
+SNMP,SNMP Protocol Agent (PA) provides the solution for SNMP Protocol to access CCSP Data Model and responsible for exposing device management data via SNMP,3831,hpatel581,sshriv323
+rbus,"RBUS (RDK Message Bus) - Infrastructure for inter-process communication, remote procedure calls, and event handling across RDK components.",NOT FOUND,kamirt573,stopiw577
+Device OS Crew,"RDM, Maintenance Manager, Log Upload, Core dump Upload, Network Manager, Breakpad Wrapper, System time manager (systimemgr), tr69hostif",1482,dthiya418,stopiw577
+Speed Boost,Connectivity speed related issues which reported on XM Speed Boost enabled devices,1585,snayak709,sshriv323
+Xconf,"Handles firmware Upgrade/downgrade Management, Log Upload Configuration, Telemetry Configuration (DCM / Telemetry 2.0), RFC features management",4016,apattu200,smulla200
+bridge-utils,"responsible for handling network bridge configuration, Create, update, and delete network bridges",1585,snayak709,sshriv323

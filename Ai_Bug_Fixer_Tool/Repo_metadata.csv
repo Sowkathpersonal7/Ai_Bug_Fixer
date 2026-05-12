@@ -1,0 +1,7 @@
+Component,Manifest name in logs folder,Github Repo
+Hybrid Comcast Mesh( HCM),mesh-agent,mesh-agent
+Open vSwitch,openvswitch,open-virtual-switch-agent
+OneWiFi,ccsp-one-wifi,OneWifi
+Advanced Security,ccsp-home-security,home-security
+LAN Manager,ccsp-lm-lite,lan-manager-lite
+Hotspot,ccsp-hotspot,hotspot

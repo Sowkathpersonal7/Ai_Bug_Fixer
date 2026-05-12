@@ -1,0 +1,33 @@
+# ============================================================
+# SOURCE CODE CONFIGURATION
+# ============================================================
+#
+# default_source_mode: "local" | "gerrit" | "github"
+#
+#   local   — Source code already on your machine (most common)
+#   gerrit  — Clone from a Gerrit code review server
+#   github  — Clone from GitHub (cloud or enterprise)
+#
+# GERRIT:
+#   Provide gerrit_url, gerrit_username, gerrit_password
+#   The tool will git clone --depth=1 the repo at analysis time
+#
+# GITHUB:
+#   Provide github_token (Personal Access Token with repo scope)
+#   and optionally github_org to filter repos
+#
+# Environment variable overrides:
+#   GERRIT_URL, GERRIT_USERNAME, GERRIT_PASSWORD,
+#   GITHUB_TOKEN, GITHUB_ORG
+# ============================================================
+
+default_source_mode: "local"
+
+# Gerrit settings
+gerrit_url: ""
+gerrit_username: ""
+gerrit_password: ""
+
+# GitHub settings
+github_token: ""
+github_org: ""

@@ -1,0 +1,40 @@
+# ============================================================
+# AI MODULE CONFIGURATION
+# ============================================================
+#
+# provider: "ollama" | "openai"
+#
+#   ┌─────────────────────────────────────────────────────┐
+#   │ OLLAMA — Local AI (Recommended for private code)    │
+#   │   - Runs 100% on your machine (no data leaves)      │
+#   │   - Free, no API key needed                         │
+#   │   - Install: brew install ollama                    │
+#   │   - Pull model: ollama pull deepseek-coder-v2:16b   │
+#   │   - Start: ollama serve                             │
+#   │   - URL default: http://localhost:11434             │
+#   ├─────────────────────────────────────────────────────┤
+#   │ OPENAI — Cloud AI                                   │
+#   │   - Requires paid API key                           │
+#   │   - Code is sent to OpenAI servers                  │
+#   │   - ⚠ NOT recommended for internal/private code     │
+#   │   - Get key: https://platform.openai.com/api-keys   │
+#   └─────────────────────────────────────────────────────┘
+#
+# Recommended models:
+#   Ollama: deepseek-coder-v2:16b (8.9 GB, best for code)
+#           codellama:13b          (7 GB, lighter option)
+#           codegemma:7b           (4 GB, fastest)
+#   OpenAI: gpt-4o                 (best quality)
+#           gpt-4o-mini            (cheaper, faster)
+#
+# Environment variable overrides:
+#   AI_PROVIDER, OLLAMA_URL, OLLAMA_MODEL,
+#   OPENAI_API_KEY, OPENAI_MODEL
+# ============================================================
+
+provider: "openai"
+
+# Comcast LLM Gateway (OpenAI-compatible)
+openai_base_url: "https://api.context.flow.cnap.comcast.net/modelgw/models/openai/v1"
+openai_model: "gpt-4o"
+openai_api_key: "eyJraWQiOiIzOTNhMGIyMi03MzNmLTQxZTUtYTM1Mi03NGU2ZjU1MDRhNjkiLCJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJyZGtiLW5ld2J1Z3Nhc3NpZ25tZW50IiwibmJmIjoxNzc4MDc2OTIxLCJjYXBhYmlsaXRpZXMiOlsiZGV2eGxsbWd3OmV4cGVyaW1lbnRhbCJdLCJpc3MiOiJzYXRzLXByb2R1Y3Rpb24iLCJhbGxvd2VkUmVzb3VyY2VzIjp7ImFsbG93ZWRQYXJ0bmVycyI6WyJjb21jYXN0Il19LCJleHAiOjE3NzgxNTk3MjQsImlhdCI6MTc3ODA3NjkyMSwidmVyc2lvbiI6IjIuMCIsImp0aSI6IjAxOWRmZGE0LWI3NjQtNzIzNi1iYjI5LTM0NzJjNzE4Y2Q5NyJ9.UC_dOUr4rL3pOsthep14_6l17aQQpxuZkQKofjXbhFI3tJI86adSph0ICmCbYE5iLinAW9jHBAqvV_ylht0cEk3KithggOTnFJLrP4StCZ3vH0nbkM4aaZ55ah6AxknE86UOYlsm7jjxP0X9-W3U16kD0FMyzOqFrcSKwQOHm8ZA3hTTRmrxUFGc3N5DZ067RE3527uxtm0ueEpa2Jf47VZF2o_Xv52QGNl2yH64VlPC0Ih-M0-NGTA72sqqsmqfh3CcACMVFA309V1aVWGuu5xpufIrWru9e_OlsAZkdUOkyQWlbfZJU86oVh3SRFRxg-cSS3sNydw0yzkR00LNbQ"

@@ -1,0 +1,32 @@
+# ============================================================
+# JIRA MODULE CONFIGURATION
+# ============================================================
+#
+# Jira Server URL — self-hosted Data Center or Cloud
+#   Example DC:    https://ccp.sys.comcast.net
+#   Example Cloud: https://yourcompany.atlassian.net
+#
+# Authentication:
+#   ┌─────────────────────────────────────────────────────┐
+#   │ Self-hosted Data Center (e.g. Comcast Jira)         │
+#   │   - Leave jira_email EMPTY                          │
+#   │   - Set jira_api_token to a Personal Access Token   │
+#   │   - Generate PAT: {jira_url}/profile/personal-      │
+#   │                   access-tokens                     │
+#   │   - NOTE: PATs expire (1 day default) — regenerate  │
+#   │     when you see 401 errors                         │
+#   ├─────────────────────────────────────────────────────┤
+#   │ Jira Cloud (atlassian.net)                          │
+#   │   - Set jira_email to your account email            │
+#   │   - Set jira_api_token to your API token            │
+#   │   - Generate API token: id.atlassian.com/manage/    │
+#   │                         api-tokens                  │
+#   └─────────────────────────────────────────────────────┘
+#
+# Environment variable overrides (for CI/CD / Docker):
+#   JIRA_URL, JIRA_EMAIL, JIRA_API_TOKEN
+# ============================================================
+
+jira_url: "https://ccp.sys.comcast.net"
+jira_email: ""
+jira_api_token: "MjY0NDc3MDA2OTg1OiwyxBBrFMEP4fAlsSOEyRtkBSgf"
