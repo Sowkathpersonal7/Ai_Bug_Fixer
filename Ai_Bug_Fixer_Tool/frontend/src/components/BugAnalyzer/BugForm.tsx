@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, FolderOpen, GitBranch, Globe, FileText, MessageSquare, ChevronDown, ChevronUp, Lightbulb, AlertTriangle, MessageSquarePlus } from 'lucide-react';
+import { Search, FolderOpen, GitBranch, Globe, FileText, MessageSquare, ChevronDown, ChevronUp, Lightbulb, AlertTriangle, MessageSquarePlus, CheckCircle, XCircle, Activity } from 'lucide-react';
 import Spinner from '../common/Spinner';
 import type { AnalysisRequest } from '../../types';
 
@@ -42,6 +42,10 @@ export default function BugForm({ onSubmit, loading, prefill }: BugFormProps) {
   const [testedFix, setTestedFix] = useState('');
   const [relatedTickets, setRelatedTickets] = useState('');
   const [additionalNotes, setAdditionalNotes] = useState('');
+  const [logSnippet, setLogSnippet] = useState('');
+  const [expectedLogLine, setExpectedLogLine] = useState('');
+  const [errorLogLine, setErrorLogLine] = useState('');
+  const [actualLogLine, setActualLogLine] = useState('');
 
   const hasAnyContext = recentChanges || environmentInfo || affectedPlatform || reproFrequency ||
     workaround || suspectedFiles || oldValue || newValue || fixApproach || testedFix ||
@@ -61,7 +65,7 @@ export default function BugForm({ onSubmit, loading, prefill }: BugFormProps) {
       log_path: logPath.trim() || undefined,
     };
 
-    if (hasAnyContext) {
+    if (hasAnyContext || logSnippet) {
       request.user_context = {
         recent_changes: recentChanges || undefined,
         environment_info: environmentInfo || undefined,
@@ -75,6 +79,10 @@ export default function BugForm({ onSubmit, loading, prefill }: BugFormProps) {
         tested_fix: testedFix || undefined,
         related_tickets: relatedTickets || undefined,
         additional_notes: additionalNotes || undefined,
+        log_snippet: logSnippet || undefined,
+        expected_log_line: expectedLogLine || undefined,
+        error_log_line: errorLogLine || undefined,
+        actual_log_line: actualLogLine || undefined,
       };
     }
 
@@ -216,6 +224,103 @@ export default function BugForm({ onSubmit, loading, prefill }: BugFormProps) {
             <label className="label">Local Log File Path</label>
             <input type="text" className="input" placeholder="/path/to/crash.log"
               value={logPath} onChange={(e) => setLogPath(e.target.value)} disabled={loading} />
+          </div>
+
+          {/* Log Snippet */}
+          <div className="pt-3 border-t border-gray-700">
+            <div className="flex items-center gap-2 mb-2">
+              <FileText className="w-4 h-4 text-orange-400" />
+              <label className="label mb-0">
+                Paste Log Snippet
+                <span className="text-gray-600 font-normal ml-1">— with timestamps</span>
+              </label>
+            </div>
+            <textarea
+              className="input font-mono text-xs min-h-[120px] resize-y"
+              rows={6}
+              disabled={loading}
+              placeholder={`Paste the exact log lines that show the error, e.g.:\n[2026-05-12 10:23:41] ERROR hotspotfd: max_client limit exceeded (current=8, max=5)\n[2026-05-12 10:23:41] WARN  hotspotfd: client association rejected [reason=4]\n[2026-05-12 10:23:42] ERROR hotspotfd: gSecondaryMaxTime=43200 exceeds allowed threshold`}
+              value={logSnippet}
+              onChange={(e) => setLogSnippet(e.target.value)}
+            />
+            <p className="text-xs text-gray-600 mt-1">
+              Timestamps help the AI trace the exact execution flow and pinpoint the root cause in code.
+            </p>
+            {logSnippet && (
+              <div className="mt-2 flex items-center gap-2">
+                <span className="text-xs bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded-full">
+                  {logSnippet.split('\n').filter(l => l.trim()).length} log line{logSnippet.split('\n').filter(l => l.trim()).length !== 1 ? 's' : ''} added
+                </span>
+                <button type="button" onClick={() => setLogSnippet('')}
+                  className="text-xs text-gray-500 hover:text-red-400 transition-colors">
+                  clear
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Log Line Fields */}
+          <div className="pt-3 border-t border-gray-700 space-y-4">
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Log Line Analysis <span className="text-gray-600 font-normal normal-case">— optional, helps AI trace execution flow in code</span></p>
+
+            {/* Error Log Line */}
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <XCircle className="w-4 h-4 text-red-400 shrink-0" />
+                <label className="label mb-0 text-red-300">Error Log Line <span className="text-gray-600 font-normal">— the exact line showing the failure</span></label>
+              </div>
+              <textarea
+                className="input font-mono text-xs min-h-[56px] resize-y border-red-500/30 focus:border-red-500/60"
+                rows={2}
+                disabled={loading}
+                placeholder="e.g. [2026-05-12 10:23:41] ERROR hotspotfd: max_client limit exceeded (current=8, max=5)"
+                value={errorLogLine}
+                onChange={(e) => setErrorLogLine(e.target.value)}
+              />
+              <p className="text-xs text-gray-600 mt-1">AI will search the codebase for the function/path that produces this error message.</p>
+            </div>
+
+            {/* Actual Log Line */}
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <Activity className="w-4 h-4 text-yellow-400 shrink-0" />
+                <label className="label mb-0 text-yellow-300">Actual Log Line <span className="text-gray-600 font-normal">— what the log currently shows</span></label>
+              </div>
+              <textarea
+                className="input font-mono text-xs min-h-[56px] resize-y border-yellow-500/30 focus:border-yellow-500/60"
+                rows={2}
+                disabled={loading}
+                placeholder="e.g. [2026-05-12 10:23:42] INFO  hotspotfd: gSecondaryMaxTime=43200, clientCount=8"
+                value={actualLogLine}
+                onChange={(e) => setActualLogLine(e.target.value)}
+              />
+              <p className="text-xs text-gray-600 mt-1">The current behaviour observed in the log — AI will compare this against the expected behaviour.</p>
+            </div>
+
+            {/* Expected Log Line */}
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <CheckCircle className="w-4 h-4 text-green-400 shrink-0" />
+                <label className="label mb-0 text-green-300">Expected Log Line <span className="text-gray-600 font-normal">— what it should say when working correctly</span></label>
+              </div>
+              <textarea
+                className="input font-mono text-xs min-h-[56px] resize-y border-green-500/30 focus:border-green-500/60"
+                rows={2}
+                disabled={loading}
+                placeholder="e.g. [timestamp] INFO  hotspotfd: client limit enforced at max=5, rejected clientCount=6"
+                value={expectedLogLine}
+                onChange={(e) => setExpectedLogLine(e.target.value)}
+              />
+              <p className="text-xs text-gray-600 mt-1">AI will understand the gap between actual vs expected and suggest the fix to bridge it.</p>
+            </div>
+
+            {(errorLogLine || actualLogLine || expectedLogLine) && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {errorLogLine && <span className="text-xs bg-red-500/20 text-red-300 px-2 py-0.5 rounded-full">✓ Error line set</span>}
+                {actualLogLine && <span className="text-xs bg-yellow-500/20 text-yellow-300 px-2 py-0.5 rounded-full">✓ Actual line set</span>}
+                {expectedLogLine && <span className="text-xs bg-green-500/20 text-green-300 px-2 py-0.5 rounded-full">✓ Expected line set</span>}
+              </div>
+            )}
           </div>
         </div>
       </div>

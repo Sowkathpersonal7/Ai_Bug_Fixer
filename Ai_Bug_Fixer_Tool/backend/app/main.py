@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.database import init_db
+from app.version import APP_VERSION
 from app.routes import bugs, analysis, history, source, settings as settings_routes
 
 logging.basicConfig(
@@ -28,7 +29,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="AI Bug Fixer Tool",
     description="AI-powered tool for analyzing Jira bugs and suggesting code fixes for C/C++ embedded projects",
-    version="1.0.0",
+    version=APP_VERSION,
     lifespan=lifespan,
 )
 
@@ -53,7 +54,7 @@ app.include_router(settings_routes.router)
 async def health_check():
     return {
         "status": "healthy",
-        "version": "1.0.0",
+        "version": APP_VERSION,
         "ai_provider": settings.ai_provider,
         "jira_configured": bool(settings.jira_url and settings.jira_api_token),
     }

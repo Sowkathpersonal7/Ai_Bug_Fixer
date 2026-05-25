@@ -81,6 +81,10 @@ export interface UserContext {
   affected_platform?: string;
   reproduction_frequency?: string;
   tested_fix?: string;
+  log_snippet?: string;        // raw log lines with timestamps pasted by user
+  expected_log_line?: string;  // what the log should say when working correctly
+  error_log_line?: string;     // the exact line showing the failure
+  actual_log_line?: string;    // what the log currently shows
 }
 
 export interface AnalysisResult {
@@ -145,6 +149,22 @@ export interface JiraBatchResult {
   filter_id: string;
   total_tickets: number;
   items: JiraBatchItem[];
+}
+
+export interface RepoLookupResult {
+  issue_key: string;
+  summary?: string;
+  assigned_component?: string;
+  github_repo?: string;
+  github_url?: string;
+  all_predictions: Array<{ component: string; reason: string; confidence: number }>;
+  error?: string;
+}
+
+export interface FilterRepoLookupResult {
+  filter_id: string;
+  total_tickets: number;
+  items: RepoLookupResult[];
 }
 
 export interface JiraConfig {

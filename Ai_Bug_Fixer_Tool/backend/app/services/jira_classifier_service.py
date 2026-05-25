@@ -137,12 +137,13 @@ class JiraClassifierService:
 
     # ── Jira ──────────────────────────────────────────────────────────────
 
-    def fetch_filter_tickets(self) -> list[str]:
+    def fetch_filter_tickets(self, filter_id: str = "") -> list[str]:
+        fid = filter_id or JIRA_FILTER_ID
         api_base = self._get_api_base()
         headers = self._get_headers()
 
         filter_resp = requests.get(
-            f"{api_base}/filter/{JIRA_FILTER_ID}",
+            f"{api_base}/filter/{fid}",
             headers=headers, timeout=10,
         )
         if filter_resp.status_code != 200:
@@ -277,16 +278,80 @@ class JiraClassifierService:
 
     # ── Main entry point ──────────────────────────────────────────────────
 
-    def classify_filter(self) -> list[JiraClassifiedTicket]:
+    def classify_single_ticket(self, bug_id: str) -> dict:
         """
-        Run the full classification pipeline for the configured Jira filter.
+        Classify a single Jira ticket and return its component + GitHub repo.
+        Returns a dict with issue_key, summary, assigned_component, github_repo, github_url, all_predictions.
+        """
+        component_meta = self.load_component_metadata()
+        if not component_meta:
+            raise RuntimeError("Could not load component metadata from one_line_metadata_v2.csv")
+
+        # Handle full URLs
+        if "/" in bug_id:
+            bug_id = bug_id.rstrip("/").split("/")[-1]
+
+        details = self.fetch_ticket_details(bug_id)
+        predictions = self.classify_ticket(
+            key_id=bug_id,
+            component_descriptions=component_meta,
+            summary=details["summary"],
+            description=details["description"],
+        )
+        if not predictions:
+            return {
+                "issue_key": bug_id,
+                "summary": details["summary"],
+                "error": "AI classification returned no results",
+            }
+
+        best_component = self._select_best_component(predictions)
+        github_repo = self.lookup_github_repo(best_component) if best_component else None
+        github_url = f"{GITHUB_BASE_URL}/{github_repo}" if github_repo else None
+
+        logger.info(f"Repo lookup: {bug_id} → component={best_component}, repo={github_repo}, url={github_url}")
+        return {
+            "issue_key": bug_id,
+            "summary": details["summary"],
+            "assigned_component": best_component,
+            "github_repo": github_repo,
+            "github_url": github_url,
+            "all_predictions": predictions,
+        }
+
+    def classify_filter_repos(self, filter_id: str) -> list[dict]:
+        """
+        Classify all tickets in a Jira filter and return component + GitHub repo for each.
+        Like classify_filter but returns repo lookup results (no full analysis).
+        """
+        component_meta = self.load_component_metadata()
+        if not component_meta:
+            raise RuntimeError("Could not load component metadata from one_line_metadata_v2.csv")
+
+        ticket_keys = self.fetch_filter_tickets(filter_id)
+        results: list[dict] = []
+
+        for key in ticket_keys:
+            logger.info(f"Repo lookup (filter): classifying {key}...")
+            try:
+                result = self.classify_single_ticket(key)
+                results.append(result)
+            except Exception as e:
+                logger.error(f"Failed to classify {key}: {e}")
+                results.append({"issue_key": key, "error": str(e), "all_predictions": []})
+
+        return results
+
+    def classify_filter(self, filter_id: str = "") -> list[JiraClassifiedTicket]:
+        """
+        Run the full classification pipeline for the given (or default) Jira filter.
         Returns a list of JiraClassifiedTicket objects with component & GitHub repo.
         """
         component_meta = self.load_component_metadata()
         if not component_meta:
             raise RuntimeError("Could not load component metadata from one_line_metadata_v2.csv")
 
-        ticket_keys = self.fetch_filter_tickets()
+        ticket_keys = self.fetch_filter_tickets(filter_id)
         results: list[JiraClassifiedTicket] = []
 
         for key in ticket_keys:

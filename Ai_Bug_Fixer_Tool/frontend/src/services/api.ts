@@ -8,6 +8,8 @@ import type {
   SourceValidation,
   HealthCheck,
   JiraBatchResult,
+  RepoLookupResult,
+  FilterRepoLookupResult,
 } from '../types';
 
 const api = axios.create({
@@ -58,6 +60,13 @@ export const clearHistory = () =>
 export const getStats = () =>
   api.get('/history/stats/summary').then(r => r.data);
 
+export const getChartData = () =>
+  api.get<{
+    analysis_trend: { date: string; count: number }[];
+    status_distribution: { status: string; count: number }[];
+    confidence_distribution: { bucket: string; count: number }[];
+  }>('/history/stats/charts').then(r => r.data);
+
 // --- Source ---
 export const validateSource = (path: string) =>
   api.post<SourceValidation>('/source/validate', { path }).then(r => r.data);
@@ -80,8 +89,15 @@ export const updateSettings = (settings: Partial<AppSettings>) =>
   api.put('/settings/', settings).then(r => r.data);
 
 // --- Jira Batch Analysis ---
-export const runJiraBatchAnalysis = () =>
-  api.post<JiraBatchResult>('/analysis/jira-batch', {}, { timeout: 1800000 }).then(r => r.data);
+export const runJiraBatchAnalysis = (filterId: string) =>
+  api.post<JiraBatchResult>('/analysis/jira-batch', { filter_id: filterId }, { timeout: 1800000 }).then(r => r.data);
+
+// --- Repo Lookup ---
+export const lookupRepo = (bugId: string) =>
+  api.post<RepoLookupResult>('/analysis/repo-lookup', { bug_id: bugId }, { timeout: 120000 }).then(r => r.data);
+
+export const lookupRepoByFilter = (filterId: string) =>
+  api.post<FilterRepoLookupResult>('/analysis/repo-lookup-filter', { filter_id: filterId }, { timeout: 600000 }).then(r => r.data);
 
 export const testJiraConnection = (config?: { jira_url: string; jira_email: string; jira_api_token: string }) =>
   api.post('/settings/test-jira', config).then(r => r.data);

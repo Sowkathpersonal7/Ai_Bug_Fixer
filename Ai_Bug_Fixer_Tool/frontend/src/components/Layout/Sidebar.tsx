@@ -1,16 +1,24 @@
+import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Bug, LayoutDashboard, History, Settings, Zap, ListFilter } from 'lucide-react';
+import { Bug, LayoutDashboard, History, Settings, Zap, GitBranch } from 'lucide-react';
 import { clsx } from 'clsx';
+import { checkHealth } from '../../services/api';
 
 const navItems = [
   { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/analyze', icon: Bug, label: 'Analyze Bug' },
-  { to: '/jira-batch', icon: ListFilter, label: 'Jira Filter Analysis' },
+  { to: '/repo-lookup', icon: GitBranch, label: 'Repo Lookup' },
   { to: '/history', icon: History, label: 'History' },
   { to: '/settings', icon: Settings, label: 'Settings' },
 ];
 
 export default function Sidebar() {
+  const [version, setVersion] = useState('1.0.0');
+
+  useEffect(() => {
+    checkHealth().then(h => { if (h.version) setVersion(h.version); }).catch(() => {});
+  }, []);
+
   return (
     <aside className="w-64 bg-gray-900 border-r border-gray-800 flex flex-col h-screen fixed left-0 top-0 z-30">
       {/* Logo */}
@@ -21,7 +29,7 @@ export default function Sidebar() {
           </div>
           <div>
             <h1 className="text-lg font-bold text-white">AI Bug Fixer</h1>
-            <p className="text-xs text-gray-500">v1.0.0</p>
+            <p className="text-xs text-gray-500">v{version}</p>
           </div>
         </div>
       </div>

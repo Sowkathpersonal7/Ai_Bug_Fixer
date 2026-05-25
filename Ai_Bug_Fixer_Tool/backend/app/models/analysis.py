@@ -79,7 +79,10 @@ class UserContext(BaseModel):
     affected_platform: Optional[str] = None     # e.g. "XiOne", "XCam3", "all RDK-C devices"
     reproduction_frequency: Optional[str] = None  # "always", "intermittent", "only on cold boot"
     tested_fix: Optional[str] = None            # if user already tried a fix: "I tried changing X but it didn't work"
-
+    log_snippet: Optional[str] = None           # raw log lines with timestamps pasted by user
+    expected_log_line: Optional[str] = None     # what the log should say when working correctly
+    error_log_line: Optional[str] = None        # the exact error line from the log showing the failure
+    actual_log_line: Optional[str] = None       # what the log currently shows (current behaviour)
 
 class AnalysisRequest(BaseModel):
     bug_id: str
@@ -120,8 +123,41 @@ class JiraBatchItem(BaseModel):
     analysis_error: Optional[str] = None
 
 
+class JiraBatchRequest(BaseModel):
+    """Request body for Jira filter batch analysis."""
+    filter_id: str = Field(..., description="Jira filter ID to analyse")
+
+
 class JiraBatchResult(BaseModel):
     """Result of running the Jira filter batch analysis."""
-    filter_id: str = "443047"
+    filter_id: str
     total_tickets: int = 0
     items: list[JiraBatchItem] = []
+
+
+class RepoLookupRequest(BaseModel):
+    """Request body for repo lookup by ticket ID."""
+    bug_id: str = Field(..., description="Jira issue key (e.g. RDKB-64230)")
+
+
+class RepoLookupResult(BaseModel):
+    """Result of repo lookup for a single ticket."""
+    issue_key: str
+    summary: Optional[str] = None
+    assigned_component: Optional[str] = None
+    github_repo: Optional[str] = None
+    github_url: Optional[str] = None
+    all_predictions: list[dict] = []
+    error: Optional[str] = None
+
+
+class FilterRepoLookupRequest(BaseModel):
+    """Request body for repo lookup by Jira filter ID."""
+    filter_id: str = Field(..., description="Jira filter ID")
+
+
+class FilterRepoLookupResult(BaseModel):
+    """Result of repo lookup for all tickets in a Jira filter."""
+    filter_id: str
+    total_tickets: int = 0
+    items: list[RepoLookupResult] = []

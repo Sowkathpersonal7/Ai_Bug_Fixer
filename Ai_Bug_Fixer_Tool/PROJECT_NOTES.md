@@ -329,3 +329,134 @@ When running analysis on RDKC bugs, choose the right source directory:
 | Port 5173 already in use | Previous frontend still running | `lsof -ti:5173 \| xargs kill` |
 | `No module named 'greenlet'` | venv not activated or dep missing | `source venv/bin/activate && pip install greenlet` |
 | Frontend shows blank page | Vite import path error | Check browser console for `../../` vs `../` import issues |
+
+---
+
+## Session Updates (May 2026)
+
+### AI Provider Switch — Comcast LLM Gateway
+- Switched from local Ollama (`deepseek-coder-v2:16b`) to **Comcast LLM Gateway** (OpenAI-compatible)
+- Model: `gpt-4o`
+- Endpoint: `https://api.context.flow.cnap.comcast.net/modelgw/models/openai/v1`
+- Updated in `backend/.env`: `AI_PROVIDER=openai`, `LLM_API_KEY`, `OPENAI_API_BASE`
+- Config priority: `backend/.env` (highest, via `load_dotenv`) → `backend/config/*.yaml` → defaults
+
+### Dynamic Jira Filter ID
+- **Files**: `backend/app/models/analysis.py`, `backend/app/services/jira_classifier_service.py`
+- `JiraBatchResult.filter_id` changed from hardcoded `"443047"` to required field
+- `fetch_filter_tickets()` and `classify_filter()` now accept dynamic `filter_id` parameter
+- Users can enter any filter ID instead of a fixed one
+
+### Repo Lookup — Single Ticket
+- **Backend**: `POST /api/analysis/repo-lookup` — accepts `bug_id`, classifies ticket into RDK component, maps to GitHub repo
+- **Models**: `RepoLookupRequest`, `RepoLookupResult` (includes `issue_key`, `assigned_component`, `github_repo`, `github_url`, `all_predictions`)
+- **Service**: `classify_single_ticket(bug_id)` in `jira_classifier_service.py`
+- **Frontend**: `lookupRepo(bugId)` in `api.ts`
+
+### Repo Lookup — Filter-Based (Bulk)
+- **Backend**: `POST /api/analysis/repo-lookup-filter` — accepts `filter_id`, returns repo mapping for all tickets
+- **Models**: `FilterRepoLookupRequest`, `FilterRepoLookupResult`
+- **Service**: `classify_filter_repos(filter_id)` in `jira_classifier_service.py`
+- **Frontend**: `lookupRepoByFilter(filterId)` in `api.ts`
+- Classification uses `one_line_metadata_v2.csv` for component metadata and `Repo_metadata.csv` for component→GitHub repo mapping
+
+### Dashboard Charts
+- **Backend**: `GET /api/history/stats/charts` in `backend/app/routes/history.py`
+  - `analysis_trend` — 30-day daily analysis count
+  - `status_distribution` — completed vs failed counts
+  - `confidence_distribution` — bucketed (0-25%, 25-50%, 50-75%, 75-100%)
+- **Frontend**: 3 `recharts` charts in `frontend/src/pages/Dashboard.tsx`:
+  1. Analysis Trend (AreaChart)
+  2. Success Rate (PieChart)
+  3. Fix Confidence (BarChart)
+- **Dependency**: Installed `recharts` package
+
+### Analyze Bug — Combined Single + Filter Mode
+- **File**: `frontend/src/pages/AnalyzePage.tsx`
+- Toggle: **Single Ticket** / **Jira Filter**
+- Single mode: BugForm → full analysis results (root cause, fixes, Jira comment posting)
+- Filter mode: Enter Jira Filter ID → batch analysis with expandable ticket cards
+- Helper components: `BatchTicketCard`, `BatchFixSummary`
+- Each ticket card shows: status icon, component badge, GitHub link, AI understanding, root cause, suggested fixes, analysis log
+
+### Repo Lookup — Combined Ticket + Filter Mode
+- **File**: `frontend/src/pages/RepoLookupPage.tsx`
+- Toggle: **Single Ticket** / **Jira Filter**
+- Ticket mode: Enter bug ID → AI classifies → shows GitHub repo URL + all AI predictions with confidence %
+- Filter mode: Enter filter ID → summary grid (total, found, no mapping) + expandable `TicketResult` cards
+
+### Dashboard Quick-Start Cards
+- **File**: `frontend/src/pages/Dashboard.tsx`
+- "Analyze a Bug" card → links to `/analyze`
+- "Repo Lookup" card → links to `/repo-lookup`
+
+### Frontend Types
+- **File**: `frontend/src/types/index.ts`
+- Added `RepoLookupResult` interface: `issue_key`, `summary`, `assigned_component`, `github_repo`, `github_url`, `all_predictions`, `error`
+- Added `FilterRepoLookupResult` interface: `filter_id`, `total_tickets`, `items: RepoLookupResult[]`
+
+### Sidebar — Current State
+- **File**: `frontend/src/components/Layout/Sidebar.tsx`
+- 5 nav items: Dashboard, Analyze Bug, Repo Lookup, History, Settings
+
+### Routes — Current State
+- **File**: `frontend/src/App.tsx`
+- `/` → Dashboard, `/analyze` → AnalyzePage, `/repo-lookup` → RepoLookupPage
+- `/jira-batch` → redirects to `/analyze`, `/history` → HistoryPage, `/settings` → SettingsPage
+
+### Bug Fixes
+- Fixed missing closing triple-quote in `backend/app/routes/history.py` `get_analysis_detail` docstring (caused `SyntaxError` crash)
+- Fixed 401 Jira errors by updating tokens in `backend/.env` (highest priority config layer)
+
+### Updated API Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/analysis/repo-lookup` | Single ticket → classify component → GitHub repo |
+| POST | `/api/analysis/repo-lookup-filter` | Filter → bulk repo lookup for all tickets |
+| GET | `/api/history/stats/charts` | Chart data (trend, status, confidence) |
+
+### Files Created (Still in Project, Currently Unused)
+
+| File | Purpose |
+|------|---------|
+| `frontend/src/pages/RepoFilterPage.tsx` | Standalone filter-based repo lookup (from tab separation attempt) |
+| `frontend/src/pages/JiraBatchPage.tsx` | Standalone Jira filter analysis (original, merged into AnalyzePage) |
+
+---
+
+## Versioning
+
+### Current Version: **v1.0.0** (Baseline)
+
+All changes documented above are part of v1.0.0. This is the base working code.
+
+### How to Update the Version
+
+1. Edit **one file**: `backend/app/version.py`
+   ```python
+   APP_VERSION = "1.1.0"  # change this
+   ```
+2. The version propagates automatically to:
+   - Backend FastAPI app (`/docs` page header)
+   - `GET /api/health` response → `"version": "1.1.0"`
+   - Frontend sidebar (fetches from health endpoint on load)
+
+### Versioning Rules (Semantic Versioning)
+
+| Change Type | Version Bump | Example |
+|-------------|-------------|---------|
+| New feature (page, endpoint, integration) | **MINOR** `x.Y.0` | 1.0.0 → 1.1.0 |
+| Bug fix, small tweak, config change | **PATCH** `x.y.Z` | 1.1.0 → 1.1.1 |
+| Breaking change, major rewrite | **MAJOR** `X.0.0` | 1.1.1 → 2.0.0 |
+
+### Version File Location
+```
+backend/app/version.py    ← Single source of truth
+```
+
+### Version History
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.0.0 | May 2026 | Baseline: Analyze Bug (single + filter), Repo Lookup (ticket + filter), Dashboard with charts, Comcast LLM Gateway, dynamic filter IDs, history/stats/charts endpoints |

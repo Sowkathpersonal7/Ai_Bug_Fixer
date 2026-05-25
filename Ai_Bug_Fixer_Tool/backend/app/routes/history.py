@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import PlainTextResponse
 from sqlalchemy import select, func, case
@@ -137,6 +139,56 @@ async def get_stats(db: AsyncSession = Depends(get_db)):
         "avg_duration": round(row.avg_duration or 0, 1),
         "avg_confidence": round(row.avg_confidence or 0, 2),
         "total_files_analyzed": row.total_files or 0,
+    }
+
+
+@router.get("/stats/charts")
+async def get_chart_data(db: AsyncSession = Depends(get_db)):
+    """Get chart data for dashboard graphs."""
+    from app.models.history import AnalysisHistoryDB
+
+    # 1. Analysis trend — last 30 days, grouped by date
+    thirty_days_ago = datetime.utcnow() - timedelta(days=30)
+    trend_rows = await db.execute(
+        select(
+            func.date(AnalysisHistoryDB.created_at).label("date"),
+            func.count(AnalysisHistoryDB.id).label("count"),
+        )
+        .where(AnalysisHistoryDB.created_at >= thirty_days_ago)
+        .group_by(func.date(AnalysisHistoryDB.created_at))
+        .order_by(func.date(AnalysisHistoryDB.created_at))
+    )
+    trend = [{"date": str(r.date), "count": r.count} for r in trend_rows]
+
+    # 2. Status breakdown
+    status_rows = await db.execute(
+        select(
+            AnalysisHistoryDB.status,
+            func.count(AnalysisHistoryDB.id).label("count"),
+        ).group_by(AnalysisHistoryDB.status)
+    )
+    status_dist = [{"status": r.status, "count": r.count} for r in status_rows]
+
+    # 3. Confidence distribution (buckets: 0-25, 25-50, 50-75, 75-100)
+    conf_rows = await db.execute(
+        select(
+            case(
+                (AnalysisHistoryDB.best_fix_confidence < 0.25, "0-25%"),
+                (AnalysisHistoryDB.best_fix_confidence < 0.50, "25-50%"),
+                (AnalysisHistoryDB.best_fix_confidence < 0.75, "50-75%"),
+                else_="75-100%",
+            ).label("bucket"),
+            func.count(AnalysisHistoryDB.id).label("count"),
+        )
+        .where(AnalysisHistoryDB.best_fix_confidence.isnot(None))
+        .group_by("bucket")
+    )
+    confidence = [{"bucket": r.bucket, "count": r.count} for r in conf_rows]
+
+    return {
+        "analysis_trend": trend,
+        "status_distribution": status_dist,
+        "confidence_distribution": confidence,
     }
 
 

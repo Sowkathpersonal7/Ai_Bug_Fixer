@@ -117,6 +117,14 @@ class AnalysisService:
                     parts.append(f"Related tickets / prior fixes: {uc.related_tickets}")
                 if uc.additional_notes:
                     parts.append(f"Additional notes: {uc.additional_notes}")
+                if uc.log_snippet:
+                    parts.append(f"Log snippet (with timestamps, pasted by user):\n{uc.log_snippet}")
+                if uc.error_log_line:
+                    parts.append(f"Error log line (exact failure line from device log): {uc.error_log_line}")
+                if uc.actual_log_line:
+                    parts.append(f"Actual log line (current observed behaviour): {uc.actual_log_line}")
+                if uc.expected_log_line:
+                    parts.append(f"Expected log line (what it should say when working): {uc.expected_log_line}")
                 user_context_str = "\n".join(parts)
 
             understanding = await ai_service.understand_bug(

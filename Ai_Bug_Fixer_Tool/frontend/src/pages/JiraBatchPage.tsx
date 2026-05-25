@@ -8,15 +8,20 @@ import { runJiraBatchAnalysis } from '../services/api';
 import type { JiraBatchResult, JiraBatchItem, CodeFix } from '../types';
 
 export default function JiraBatchPage() {
+  const [filterId, setFilterId] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<JiraBatchResult | null>(null);
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
 
   const handleStartAnalysis = async () => {
+    if (!filterId.trim()) {
+      toast.error('Please enter a Jira Filter ID');
+      return;
+    }
     setLoading(true);
     setResult(null);
     try {
-      const data = await runJiraBatchAnalysis();
+      const data = await runJiraBatchAnalysis(filterId.trim());
       setResult(data);
       const completed = data.items.filter(i => i.analysis?.status === 'completed').length;
       toast.success(`Analysis complete! ${completed}/${data.total_tickets} tickets analysed.`);
@@ -52,7 +57,7 @@ export default function JiraBatchPage() {
           <div className="text-sm space-y-1">
             <p className="text-brand-300 font-medium">How it works</p>
             <ol className="text-gray-400 space-y-1 list-decimal list-inside">
-              <li>Fetches all tickets from Jira filter <span className="text-white font-mono">443047</span></li>
+              <li>Fetches all tickets from your Jira filter</li>
               <li>AI classifies each ticket into an RDK component using <span className="text-white">one_line_metadata_v2.csv</span></li>
               <li>Maps the component to a GitHub repo via <span className="text-white">Repo_metadata.csv</span></li>
               <li>Constructs GitHub URL: <span className="text-white font-mono">https://github.com/rdkcentral/&#123;repo&#125;</span></li>
@@ -62,19 +67,35 @@ export default function JiraBatchPage() {
         </div>
       </div>
 
-      {/* Start button */}
-      <button
-        onClick={handleStartAnalysis}
-        disabled={loading}
-        className="flex items-center gap-3 px-6 py-4 bg-brand-600 hover:bg-brand-500 disabled:bg-gray-700 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-all duration-200 text-lg"
-      >
-        {loading ? (
-          <Loader2 className="w-6 h-6 animate-spin" />
-        ) : (
-          <Play className="w-6 h-6" />
-        )}
-        {loading ? 'Analysing tickets… this may take several minutes' : 'Start Analysis'}
-      </button>
+      {/* Filter ID input + Start button */}
+      <div className="flex items-end gap-4">
+        <div className="flex-1 max-w-xs">
+          <label className="block text-sm font-medium text-gray-300 mb-1.5">
+            Jira Filter ID
+          </label>
+          <input
+            type="text"
+            value={filterId}
+            onChange={e => setFilterId(e.target.value)}
+            placeholder="e.g. 443047"
+            disabled={loading}
+            className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 disabled:opacity-50 font-mono text-lg"
+            onKeyDown={e => e.key === 'Enter' && handleStartAnalysis()}
+          />
+        </div>
+        <button
+          onClick={handleStartAnalysis}
+          disabled={loading || !filterId.trim()}
+          className="flex items-center gap-3 px-6 py-3 bg-brand-600 hover:bg-brand-500 disabled:bg-gray-700 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-all duration-200 text-lg"
+        >
+          {loading ? (
+            <Loader2 className="w-6 h-6 animate-spin" />
+          ) : (
+            <Play className="w-6 h-6" />
+          )}
+          {loading ? 'Analysing tickets…' : 'Start Analysis'}
+        </button>
+      </div>
 
       {/* Results */}
       {result && (
